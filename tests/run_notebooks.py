@@ -23,14 +23,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = json.loads((ROOT / "tests" / "notebooks.json").read_text())
-TOPICS = (
-    "python",
-    "dynamics",
-    "control",
-    "optimal_control",
-    "dynamic_programming",
-    "reinforcement_learning",
-    "machine_learning",
+# Folders that hold no teaching notebook
+SKIPPED_FOLDERS = ("tests", "courses")
+TOPICS = tuple(
+    sorted(
+        p.name
+        for p in ROOT.iterdir()
+        if p.is_dir() and p.name not in SKIPPED_FOLDERS and not p.name.startswith(".")
+    )
 )
 DEFAULT_TIMEOUT = 180
 
@@ -46,7 +46,7 @@ def all_notebooks():
     return [
         p.relative_to(ROOT).as_posix()
         for t in TOPICS
-        for p in sorted((ROOT / t).glob("*.ipynb"))
+        for p in sorted((ROOT / t).rglob("*.ipynb"))
     ]
 
 
