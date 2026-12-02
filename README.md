@@ -79,9 +79,11 @@ folder carries the topic: do not repeat it in the name.
 ## Checks
 
 `tests/run_notebooks.py` runs the notebooks and fails on any cell error; per-notebook
-timeouts and the long ones are in `tests/notebooks.json`. CI (`.github/workflows/notebooks.yml`)
-runs one job per course on every push and pull request, checks that every notebook pins what
-`requirements.txt` pins, and runs every notebook each night.
+timeouts and the long ones are in `tests/notebooks.json`. `tests/run_scripts.py` does the same
+for the Python scripts of the topic folders, headless, with `tests/scripts.json`. CI
+(`.github/workflows/notebooks.yml`) runs one job per course and one for the scripts on every
+push and pull request, checks that every notebook pins what `requirements.txt` pins, and runs
+every notebook and script each night.
 
 A notebook or script run outside Jupyter, by hand or by an agent, sets `MINILINK_HEADLESS=1`
 so no figure, diagram or window opens on the screen.
@@ -91,6 +93,7 @@ pip install -r requirements.txt
 python tests/run_notebooks.py --course gro860
 python tests/run_notebooks.py --topic control
 python tests/run_notebooks.py --notebook cartpole_lqr
+python tests/run_scripts.py --topic mpc
 ```
 
 ## Notebooks

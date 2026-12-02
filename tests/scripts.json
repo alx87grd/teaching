@@ -1,3 +1,28 @@
 {
-  "_comment": "Per-script settings for run_scripts.py. timeout: seconds for the whole script (default 180). long: true runs only in the nightly job or with --long. ci: false never runs in CI (a live game)."
+  "_comment": "Per-script settings for run_scripts.py. timeout: seconds for the whole script (default 180). long: true runs only in the nightly job or with --long. ci: false never runs in CI (a live game).",
+  "dynamic_programming/cartpole_value_iteration.py": {
+    "long": true,
+    "timeout": 1200
+  },
+  "reinforcement_learning/cartpole_swing_up_rl.py": {
+    "long": true,
+    "timeout": 600
+  },
+  "reinforcement_learning/rocket_landing_rl.py": {
+    "long": true,
+    "timeout": 600
+  },
+  "mpc/racecar_dynamic_mpc.py": {
+    "long": true,
+    "timeout": 600
+  },
+  "mpc/mppi_pendulum.py": {
+    "timeout": 400
+  },
+  "mpc/mpc_dual_rate.py": {
+    "timeout": 400
+  },
+  "dynamic_programming/double_integrator_minimum_time.py": {
+    "timeout": 400
+  }
 }
