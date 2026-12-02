@@ -10,7 +10,7 @@ from minilink import (
     QuadraticCost,
     SingletonSet,
     TrajectoryOptimizationPlanner,
-)tra
+)
 
 PRINT_SOLVE_REPORT = True  # Minilink's pre/post solve report
 LIVE_PLOT = False  # redraw the iterate trajectory during the solve
