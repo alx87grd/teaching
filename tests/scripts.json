@@ -1,0 +1,3 @@
+{
+  "_comment": "Per-script settings for run_scripts.py. timeout: seconds for the whole script (default 180). long: true runs only in the nightly job or with --long. ci: false never runs in CI (a live game)."
+}
