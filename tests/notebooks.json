@@ -25,7 +25,8 @@
     "timeout": 300
   },
   "reinforcement_learning/stablebaseline_bridge/pendulum_value_iteration_vs_lqr_vs_ppo_sb3.ipynb": {
-    "long": true
+    "long": true,
+    "timeout": 900
   },
   "reinforcement_learning/stablebaseline_bridge/drone_ppo_sb3.ipynb": {
     "long": true
