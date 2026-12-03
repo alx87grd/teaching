@@ -83,7 +83,8 @@ timeouts and the long ones are in `tests/notebooks.json`. `tests/run_scripts.py`
 for the Python scripts of the topic folders, headless, with `tests/scripts.json`. CI
 (`.github/workflows/notebooks.yml`) runs one job per course and one for the scripts on every
 push and pull request, checks that every notebook pins what `requirements.txt` pins, and runs
-every notebook and script each night.
+every notebook and script each night, on `main` and on `dev` and `dev-alex` when they are ahead
+of it.
 
 A notebook or script run outside Jupyter, by hand or by an agent, sets `MINILINK_HEADLESS=1`
 so no figure, diagram or window opens on the screen.

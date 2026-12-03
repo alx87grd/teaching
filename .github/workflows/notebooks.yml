@@ -3,11 +3,13 @@
 # then each course's notebooks and every script, the long ones left out.
 # Every night, and on demand: every notebook and script, the long ones included, since the libraries move
 # under a pinned minilink (and minilink dev under the dev branch).
+# The scheduled run is the default branch's; its `branches` job starts the same run on `dev` and
+# `dev-alex`, each from its own copy of this file.
 name: notebooks
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main, dev, dev-alex]
   pull_request:
   schedule:
     - cron: "0 7 * * *"
@@ -60,15 +62,8 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        # A scheduled run checks out the default branch only: dev, on minilink dev, is named
-        branch: [main, dev]
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ matrix.branch }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -78,3 +73,28 @@ jobs:
       - run: python tests/run_notebooks.py --long --jobs 2
       - if: ${{ !cancelled() }}
         run: python tests/run_scripts.py --long --jobs 2
+
+  # A scheduled run starts from the default branch only. This job starts the same workflow on
+  # the development branches, each from its own copy of this file, when the branch holds
+  # commits the default branch lacks.
+  branches:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [dev, dev-alex]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Start the nightly run on ${{ matrix.branch }}
+        run: |
+          ahead=$(gh api "repos/${{ github.repository }}/compare/${{ github.event.repository.default_branch }}...${{ matrix.branch }}" --jq .ahead_by)
+          if [ "$ahead" -gt 0 ]; then
+            gh workflow run "notebooks.yml" --repo "${{ github.repository }}" --ref "${{ matrix.branch }}"
+          else
+            echo "${{ matrix.branch }} holds nothing the default branch lacks: not run"
+          fi
