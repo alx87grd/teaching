@@ -24,5 +24,9 @@
   },
   "dynamic_programming/double_integrator_minimum_time.py": {
     "timeout": 400
+  },
+  "reinforcement_learning/boat_parking_ppo.py": {
+    "long": true,
+    "timeout": 900
   }
 }
