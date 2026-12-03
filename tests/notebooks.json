@@ -24,17 +24,14 @@
   "dynamic_programming/double_integrator_policy_evaluation.ipynb": {
     "timeout": 300
   },
-  "reinforcement_learning/stablebaseline_bridge/pendulum_value_iteration_vs_lqr_vs_ppo_sb3.ipynb": {
+  "reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo_sb3.ipynb": {
     "long": true,
     "timeout": 900
-  },
-  "reinforcement_learning/stablebaseline_bridge/drone_ppo_sb3.ipynb": {
-    "long": true
   },
   "reinforcement_learning/gymnasium_interface.ipynb": {
     "long": true
   },
-  "reinforcement_learning/stablebaseline_bridge/particle_gymnasium_sb3.ipynb": {
+  "reinforcement_learning/particle_gymnasium_sb3.ipynb": {
     "long": true,
     "ci": false
   }
