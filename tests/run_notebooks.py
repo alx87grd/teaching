@@ -3,7 +3,7 @@
 Pick what to run:
 
     python tests/run_notebooks.py --course gro860      the notebooks a course's list links
-    python tests/run_notebooks.py --topic control      one topic folder
+    python tests/run_notebooks.py --topic mpc          one topic folder
     python tests/run_notebooks.py --notebook cartpole_lqr
     python tests/run_notebooks.py                      every notebook
 

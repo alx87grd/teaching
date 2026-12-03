@@ -3,7 +3,7 @@
 Pick what to run:
 
     python tests/run_scripts.py --topic mpc            one topic folder
-    python tests/run_scripts.py --script rrt_star_live
+    python tests/run_scripts.py --script pendulum_rrt
     python tests/run_scripts.py                        every script
 
 Each script runs in its own process, from its folder, with no window: no figure, diagram,

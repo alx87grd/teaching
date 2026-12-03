@@ -4,11 +4,11 @@
     "long": true,
     "timeout": 1200
   },
-  "reinforcement_learning/cartpole_swing_up_rl.py": {
+  "reinforcement_learning/cartpole_ppo.py": {
     "long": true,
     "timeout": 600
   },
-  "reinforcement_learning/rocket_landing_rl.py": {
+  "reinforcement_learning/rocket_ppo.py": {
     "long": true,
     "timeout": 600
   },
@@ -16,13 +16,13 @@
     "long": true,
     "timeout": 600
   },
-  "mpc/mppi_pendulum.py": {
+  "mpc/pendulum_mppi.py": {
     "timeout": 400
   },
-  "mpc/mpc_dual_rate.py": {
+  "mpc/bicycle_mpc_dual_rate.py": {
     "timeout": 400
   },
-  "dynamic_programming/double_integrator_minimum_time.py": {
+  "dynamic_programming/double_integrator_minimum_time_value_iteration.py": {
     "timeout": 400
   },
   "reinforcement_learning/boat_parking_ppo.py": {

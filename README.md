@@ -43,21 +43,27 @@ The next Colab session installs the fix; an open one needs a runtime restart.
 
 ## Folders
 
-The notebooks are sorted by topic, like the chapters of a textbook:
+One folder per chapter, in reading order. How files are placed and named, and how their code
+reads: [STYLE.md](STYLE.md).
 
 | Folder | Topic |
 | --- | --- |
 | `python/` | NumPy, Matplotlib and JAX basics |
 | `dynamics/` | Modelling and simulation |
-| `control/` | Transfer functions, frequency response, state feedback, observers |
-| `optimal_control/` | LQR, gradients through a rollout, trajectory optimization, MPC |
+| `discrete_time/` | Step diagrams, sampled and multi-rate loops |
+| `classical_control/` | Transfer functions, frequency response, sensitivity, PID |
+| `state_space_control/` | State feedback, pole placement, LQR, observers, LQG |
+| `nonlinear_control/` | Computed torque, sliding mode |
+| `robotics/` | Manipulator kinematics and impedance |
+| `vehicles/` | Vehicle models, guidance and path tracking |
+| `optimization/` | The optimizer, least squares, stochastic gradient descent |
+| `auto_tuning/` | Gains and weights tuned by the gradient of a closed-loop cost |
+| `identification/` | A model's parameters fitted to data |
+| `trajectory_optimization/` | Single shooting, collocation, a planned trajectory tracked |
+| `mpc/` | MPC and MPPI |
 | `dynamic_programming/` | Bellman, value iteration, policy evaluation, cost-to-go approximation |
-| `reinforcement_learning/` | Gymnasium, policy gradient, PPO, comparisons with DP and LQR |
-| `machine_learning/` | Least squares, stochastic gradient descent, function fitting |
-
-A notebook goes where its main idea is, not its plant: a comparison sits with its newest method
-(value iteration vs LQR in `dynamic_programming/`, the same plus RL in `reinforcement_learning/`).
-A `planning/` folder (RRT, search) comes with its first notebook.
+| `motion_planning/` | RRT |
+| `reinforcement_learning/` | Gymnasium, PPO, comparisons with DP and LQR |
 
 ## Courses
 
@@ -67,14 +73,6 @@ the course runs.
 
 - [GRO860](courses/gro860.md), reinforcement learning and optimal control (UdeS)
 - [GRO501](courses/gro501.md), classical control (UdeS)
-
-## Notebook names
-
-`<plant>_<method>[_vs_<method>…][_sb3].ipynb`, in snake_case. The plant first when there is one
-(`pendulum_`, `cartpole_`, `drone_`), then the **method** (`value_iteration`, `lqr`, `ppo`); the
-**task** (`minimum_time`, `cost_to_go`) only when the same plant and method would collide.
-Comparisons use `_vs_` in the order of the lesson; `_sb3` marks a Stable-Baselines3 twin. The
-folder carries the topic: do not repeat it in the name.
 
 ## Checks
 
@@ -92,7 +90,7 @@ so no figure, diagram or window opens on the screen.
 ```bash
 pip install -r requirements.txt
 python tests/run_notebooks.py --course gro860
-python tests/run_notebooks.py --topic control
+python tests/run_notebooks.py --topic state_space_control
 python tests/run_notebooks.py --notebook cartpole_lqr
 python tests/run_scripts.py --topic mpc
 ```

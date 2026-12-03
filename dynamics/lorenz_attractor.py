@@ -8,11 +8,11 @@ from minilink import Lorenz
 TF = 40.0
 N_SAMPLES = 4000
 
-sys = Lorenz()
-sys.x0 = np.array([1.0, 1.0, 1.0])
+lorenz = Lorenz()
+lorenz.x0 = np.array([1.0, 1.0, 1.0])
 
-traj = sys.compute_trajectory(tf=TF, n_samples=N_SAMPLES, verbose=False)
-sys.plot_trajectory(traj)
+traj = lorenz.compute_trajectory(tf=TF, n_samples=N_SAMPLES, verbose=False)
+lorenz.plot_trajectory(traj)
 
 x, y, z = traj.x[0], traj.x[1], traj.x[2]
 fig = plt.figure()
