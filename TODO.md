@@ -7,11 +7,10 @@ features only; what a course does with them, and when, is here.
   the GMC714 labs import or call, so minilink's teaching-surface test pins them; a lab needs
   no deep import. The labs still on pyro and what each needs are in minilink's
   `docs/plans/pyro-port-remaining.md` §6.
-- [ ] **The Stable-Baselines3 notebooks**, at the end of the GRO860 term: retire
-  `reinforcement_learning/drone_ppo_sb3.ipynb` and
-  `reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo_sb3.ipynb` (and their entries
+- [ ] **The Stable-Baselines3 notebook**, at the end of the GRO860 term: retire
+  `reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo_sb3.ipynb` (and its entries
   in `tests/notebooks.json` and `courses/gro860.md`) once the course notes point only at the
-  native twins; then decide `particle_gymnasium_environment.ipynb` and
+  native twin; then decide `particle_gymnasium_environment.ipynb` and
   `gymnasium_interface.ipynb`.
 - [ ] **The GRO860 notebooks' wording on `solve_steps`**
   (`dynamic_programming/grid_world_value_iteration.ipynb`,
