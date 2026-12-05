@@ -21,5 +21,5 @@ features only; what a course does with them, and when, is here.
   prerequisites, time, starter and solution), classical control and robotics first, and a
   "For instructors" page (pin a version, open in Colab, adapt a lab, report a bug).
 
-The switch of this repository's `main` to minilink `0.4.0` is a step of minilink's v0.4
-release (its `docs/plans/TODO.md` §1.10).
+`main` pins minilink `0.4.0`; the next pin moves with minilink's next release
+([MAINTAINING.md](MAINTAINING.md), "Branches and pins").
