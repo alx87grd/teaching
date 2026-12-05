@@ -9,7 +9,7 @@ install cell, always the same:
     python tests/set_minilink.py --check     fail when a notebook's pin differs from requirements.txt
 
 `main` pins a release, `dev` the branch `dev`, a twin branch the minilink branch of its own name
-(README, "Branches and pins"). The notebooks are rewritten as JSON in the format git keeps them
+(MAINTAINING.md, "Branches and pins"). The notebooks are rewritten as JSON in the format git keeps them
 in, so nothing but the pin changes.
 """
 
