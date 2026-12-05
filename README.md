@@ -1,108 +1,134 @@
 # teaching
 
-Course notebooks for control, optimal control and reinforcement learning, built on
-[minilink](https://github.com/alx87grd/minilink). Each notebook opens in Colab from its badge.
+Notebooks to learn control, optimal control and reinforcement learning by running them: a
+pendulum that swings up, a cart-pole that balances, a racecar that follows a track, a drone that
+learns to fly. Each one explains a method, then runs it on a small system with
+[minilink](https://github.com/alx87grd/minilink), a Python toolbox for dynamic systems and
+control.
 
-> **minilink version:** each branch installs one minilink, written in `requirements.txt` and in
-> every notebook's Colab cell (see [Branches and pins](#branches-and-pins)).
->
-> **Not yet the course's home:** until the end of the fall term the course notes link to the
-> notebooks in minilink (`examples/teaching/`). Until then `main` here is not pinned and follows
-> minilink's development branches; at the move it is pinned to a minilink release, a `dev` branch
-> takes over the development, and the course links move here.
+## Open a notebook
 
-## Branches and pins
+Click a notebook's **Open in Colab** badge below. It opens in Google Colab, in your browser:
+nothing to install, a Google account is enough. Run the cells from the top; the first one
+installs what the notebook needs. To keep your changes, save a copy in your Drive
+(*File → Save a copy in Drive*).
 
-The three roles are the same in minilink, here and in the maintainer's workbench:
+## Following a course?
 
-| Branch | Role | Installs | Must work |
-| --- | --- | --- | --- |
-| `main` | stable; **the public links** (course notes, PDFs, web pages) | a minilink release from PyPI (`minilink[full]==0.4.0`) | always |
-| `dev` | beta | minilink `dev` | yes, fixed as soon as minilink `dev` changes |
-| `dev-<name>` (`dev-consolidation`, a feature) | alpha | the minilink branch of the same name | may break |
+Your course's page lists its notebooks in the order of the course notes:
 
-Work flows `dev-<name>` → `dev` → `main`. A twin branch merges into `dev` with its minilink
-twin; `dev` reaches `main` when minilink publishes a release, between terms. The pin is set in
-one place:
+- [GRO860](courses/gro860.md), reinforcement learning and optimal control (Université de Sherbrooke)
+- [GRO501](courses/gro501.md), classical control (Université de Sherbrooke)
 
-```bash
-python tests/set_minilink.py 0.4.0      # main: a release
-python tests/set_minilink.py dev        # dev, or a twin branch by its name, or a commit
-python tests/set_minilink.py --check    # CI: every notebook pins what requirements.txt pins
-```
+## The notebooks, by topic
 
-**A fix during a term** goes to `main`, whose links never change:
+### Python basics
 
-- a mistake in a notebook: branch from `main`, fix, CI runs the course, merge into `main`, then
-  merge `main` into `dev`;
-- a bug in minilink: a workaround in the notebook at once when possible; the fix in minilink
-  as a patch release (`0.4.1`, fixes only, never an API change), then on a branch from `main`
-  `python tests/set_minilink.py 0.4.1`, CI runs every notebook, merge into `main`.
+The tools every other notebook uses.
 
-The next Colab session installs the fix; an open one needs a runtime restart.
+| Notebook | What it shows | |
+| --- | --- | --- |
+| [numpy_basics](python/numpy_basics.ipynb) | NumPy arrays and linear algebra | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/python/numpy_basics.ipynb) |
+| [matplotlib_basics](python/matplotlib_basics.ipynb) | Plotting with Matplotlib | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/python/matplotlib_basics.ipynb) |
+| [jax_basics](python/jax_basics.ipynb) | JAX: NumPy with automatic gradients | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/python/jax_basics.ipynb) |
 
-## Folders
+### Dynamics and simulation
 
-One folder per chapter, in reading order. How files are placed and named, and how their code
-reads: [STYLE.md](STYLE.md).
+| Notebook | What it shows | |
+| --- | --- | --- |
+| [ode_simulation](dynamics/ode_simulation.ipynb) | Simulating a nonlinear system, in open loop and in closed loop | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/dynamics/ode_simulation.ipynb) |
+
+### Classical control
+
+| Notebook | What it shows | |
+| --- | --- | --- |
+| [transfer_function_analysis](classical_control/transfer_function_analysis.ipynb) | Analysis of a transfer function, with NumPy and SciPy, python-control and minilink | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/classical_control/transfer_function_analysis.ipynb) |
+| [frequency_response](classical_control/frequency_response.ipynb) | Bode, margins, Nyquist, root locus and step response | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/classical_control/frequency_response.ipynb) |
+| [sensitivity_functions](classical_control/sensitivity_functions.ipynb) | Sensitivity functions, and the loop under disturbance and noise | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/classical_control/sensitivity_functions.ipynb) |
+
+### State-space control
+
+| Notebook | What it shows | |
+| --- | --- | --- |
+| [numpy_linear_systems](state_space_control/numpy_linear_systems.ipynb) | Linear multivariable systems with NumPy (in French) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/state_space_control/numpy_linear_systems.ipynb) |
+| [cartpole_static_controller](state_space_control/cartpole_static_controller.ipynb) | Cart-pole balanced by a state feedback you write | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/state_space_control/cartpole_static_controller.ipynb) |
+| [cartpole_dynamic_controller](state_space_control/cartpole_dynamic_controller.ipynb) | Cart-pole balanced by a controller with its own state | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/state_space_control/cartpole_dynamic_controller.ipynb) |
+| [cartpole_lqr](state_space_control/cartpole_lqr.ipynb) | LQR on an infinite horizon, on a finite horizon, and along a trajectory | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/state_space_control/cartpole_lqr.ipynb) |
+| [pole_placement_lqr_observers](state_space_control/pole_placement_lqr_observers.ipynb) | Pole placement, LQR, observers and LQG | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/state_space_control/pole_placement_lqr_observers.ipynb) |
+
+### Optimization
+
+| Notebook | What it shows | |
+| --- | --- | --- |
+| [line_sgd](optimization/line_sgd.ipynb) | Stochastic gradient descent on a line fit | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/optimization/line_sgd.ipynb) |
+| [least_squares_vs_sgd](optimization/least_squares_vs_sgd.ipynb) | Fitting a function from samples: least squares and stochastic gradient descent | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/optimization/least_squares_vs_sgd.ipynb) |
+
+### Trajectory optimization and MPC
+
+| Notebook | What it shows | |
+| --- | --- | --- |
+| [cartpole_single_shooting](trajectory_optimization/cartpole_single_shooting.ipynb) | Single shooting: a cart-pole swing-up through the gradient of a rollout | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/trajectory_optimization/cartpole_single_shooting.ipynb) |
+| [racecar_lqr_to_mpc](mpc/racecar_lqr_to_mpc.ipynb) | A racecar, from LQR to MPC | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/mpc/racecar_lqr_to_mpc.ipynb) |
+
+### Dynamic programming
+
+| Notebook | What it shows | |
+| --- | --- | --- |
+| [grid_world_value_iteration](dynamic_programming/grid_world_value_iteration.ipynb) | Exact dynamic programming on a grid world | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/dynamic_programming/grid_world_value_iteration.ipynb) |
+| [pendulum_value_iteration](dynamic_programming/pendulum_value_iteration.ipynb) | Pendulum swing-up: the cost function and value iteration | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/dynamic_programming/pendulum_value_iteration.ipynb) |
+| [pendulum_value_iteration_vs_lqr](dynamic_programming/pendulum_value_iteration_vs_lqr.ipynb) | Pendulum swing-up: value iteration against LQR | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/dynamic_programming/pendulum_value_iteration_vs_lqr.ipynb) |
+| [double_integrator_minimum_time_value_iteration](dynamic_programming/double_integrator_minimum_time_value_iteration.ipynb) | Minimum-time positioning of a mass | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/dynamic_programming/double_integrator_minimum_time_value_iteration.ipynb) |
+| [double_integrator_policy_evaluation](dynamic_programming/double_integrator_policy_evaluation.ipynb) | Evaluating a control law written by hand | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/dynamic_programming/double_integrator_policy_evaluation.ipynb) |
+| [pendulum_cost_to_go_approximation](dynamic_programming/pendulum_cost_to_go_approximation.ipynb) | Approximating a cost-to-go with a function | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/dynamic_programming/pendulum_cost_to_go_approximation.ipynb) |
+
+### Reinforcement learning
+
+| Notebook | What it shows | |
+| --- | --- | --- |
+| [drone_ppo](reinforcement_learning/drone_ppo.ipynb) | A drone that learns to fly with PPO | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/reinforcement_learning/drone_ppo.ipynb) |
+| [gymnasium_interface](reinforcement_learning/gymnasium_interface.ipynb) | A control problem seen through the Gymnasium interface | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/reinforcement_learning/gymnasium_interface.ipynb) |
+| [particle_gymnasium_environment](reinforcement_learning/particle_gymnasium_environment.ipynb) | Lab: from a `step` function to a trained agent (in French) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/reinforcement_learning/particle_gymnasium_environment.ipynb) |
+| [pendulum_value_iteration_vs_lqr_vs_ppo](reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo.ipynb) | Pendulum swing-up: value iteration, LQR and PPO compared | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo.ipynb) |
+| [pendulum_value_iteration_vs_lqr_vs_ppo_sb3](reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo_sb3.ipynb) | The same comparison, with Stable-Baselines3 | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo_sb3.ipynb) |
+
+## Python scripts
+
+Some topics hold Python scripts rather than notebooks: short demos to run on your computer, that
+open figures and animations.
 
 | Folder | Topic |
 | --- | --- |
-| `python/` | NumPy, Matplotlib and JAX basics |
-| `dynamics/` | Modelling and simulation |
-| `discrete_time/` | Step diagrams, sampled and multi-rate loops |
-| `classical_control/` | Transfer functions, frequency response, sensitivity, PID |
-| `state_space_control/` | State feedback, pole placement, LQR, observers, LQG |
-| `nonlinear_control/` | Computed torque, sliding mode |
-| `robotics/` | Manipulator kinematics and impedance |
-| `vehicles/` | Vehicle models, guidance and path tracking |
-| `optimization/` | The optimizer, least squares, stochastic gradient descent |
-| `auto_tuning/` | Gains and weights tuned by the gradient of a closed-loop cost |
-| `identification/` | A model's parameters fitted to data |
-| `trajectory_optimization/` | Single shooting, collocation, a planned trajectory tracked |
-| `mpc/` | MPC and MPPI |
-| `dynamic_programming/` | Bellman, value iteration, policy evaluation, cost-to-go approximation |
-| `motion_planning/` | RRT |
-| `reinforcement_learning/` | Gymnasium, PPO, comparisons with DP and LQR |
+| [discrete_time/](discrete_time) | Step diagrams, sampled and multi-rate loops |
+| [nonlinear_control/](nonlinear_control) | Computed torque, sliding mode |
+| [robotics/](robotics) | Manipulator kinematics and impedance control |
+| [vehicles/](vehicles) | Vehicle models, guidance and path tracking |
+| [auto_tuning/](auto_tuning) | Gains and weights tuned by the gradient of a closed-loop cost |
+| [identification/](identification) | A model's parameters fitted to data |
+| [mpc/](mpc) | MPC and MPPI |
+| [motion_planning/](motion_planning) | RRT and RRT* |
 
-## Courses
+## Run on your computer
 
-A course is a list, not a folder: `courses/<course>.md` links the notebooks its notes cite,
-in the order of the notes. A notebook on an active course's list is not renamed or moved while
-the course runs.
-
-- [GRO860](courses/gro860.md), reinforcement learning and optimal control (UdeS)
-- [GRO501](courses/gro501.md), classical control (UdeS)
-
-## Checks
-
-`tests/run_notebooks.py` runs the notebooks and fails on any cell error; per-notebook
-timeouts and the long ones are in `tests/notebooks.json`. `tests/run_scripts.py` does the same
-for the Python scripts of the topic folders, headless, with `tests/scripts.json`. CI
-(`.github/workflows/notebooks.yml`) runs one job per course and one for the scripts on every
-push and pull request, checks that every notebook pins what `requirements.txt` pins, and runs
-every notebook and script each night (but a notebook marked `"ci": false` in
-`tests/notebooks.json`), on `main` and on `dev` and `dev-alex` when they are ahead
-of it.
-
-A notebook or script run outside Jupyter, by hand or by an agent, sets `MINILINK_HEADLESS=1`
-and `MPLBACKEND=Agg` so no figure, diagram or window opens on the screen (the first holds
-minilink's own figures back, the second a script's `plt.show()`).
+With Python 3.10 or newer:
 
 ```bash
+git clone https://github.com/alx87grd/teaching.git
+cd teaching
 pip install -r requirements.txt
-python tests/run_notebooks.py --course gro860
-python tests/run_notebooks.py --topic state_space_control
-python tests/run_notebooks.py --notebook cartpole_lqr
-python tests/run_scripts.py --topic mpc
+python vehicles/racecar_pure_pursuit.py
 ```
 
-## Notebooks
+Open a notebook with Jupyter or VS Code. minilink's
+[README](https://github.com/alx87grd/minilink#readme) gives the full install, Graphviz
+included, which draws the block diagrams.
 
-Outputs are never stored in git: the `nbstripout` filter strips them at commit (`.gitattributes`).
-A new clone sets the filter up once:
+## Found a mistake?
 
-```bash
-nbstripout --install --attributes .gitattributes
-git config filter.nbstripout.clean '"python" -m nbstripout --extra-keys "metadata.kernelspec metadata.language_info metadata.colab metadata.accelerator cell.metadata.colab cell.metadata.id cell.metadata.outputId cell.metadata.executionInfo"'
-```
+Open an [issue](https://github.com/alx87grd/teaching/issues), or tell your instructor. A bug
+in the toolbox itself goes to [minilink](https://github.com/alx87grd/minilink/issues).
+
+## For maintainers
+
+How the branches follow minilink's releases and how the notebooks are checked:
+[MAINTAINING.md](MAINTAINING.md). How notebooks and scripts are named and written:
+[STYLE.md](STYLE.md).
