@@ -70,7 +70,7 @@ planner = MPPIPlanner(
     n_rollouts=K,
     temperature=LAMBDA,
     noise=np.square(sigma),
-    control_cost=alpha,
+    alpha=alpha,
 )
 mpc = ModelPredictiveController(planner, delay=False, verbose=True)
 closed_loop = (mpc % dt) @ plant
