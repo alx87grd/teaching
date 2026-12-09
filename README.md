@@ -19,6 +19,9 @@ Your course's page lists its notebooks in the order of the course notes:
 
 - [GRO860](courses/gro860.md), reinforcement learning and optimal control (Université de Sherbrooke)
 - [GRO501](courses/gro501.md), classical control (Université de Sherbrooke)
+- [GMC714](courses/gmc714.md), robotics: modelling, control and planning (Université de Sherbrooke)
+- [GRO203 and GRO211](courses/gro203.md), robot kinematics and linear algebra (Université de Sherbrooke)
+- [GRO640](courses/gro640.md), robot arms (Université de Sherbrooke)
 
 ## The notebooks, by topic
 
@@ -31,12 +34,14 @@ The tools every other notebook uses.
 | [numpy_basics](python/numpy_basics.ipynb) | NumPy arrays and linear algebra | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/python/numpy_basics.ipynb) |
 | [matplotlib_basics](python/matplotlib_basics.ipynb) | Plotting with Matplotlib | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/python/matplotlib_basics.ipynb) |
 | [jax_basics](python/jax_basics.ipynb) | JAX: NumPy with automatic gradients | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/python/jax_basics.ipynb) |
+| [numpy_vectorization_speed](python/numpy_vectorization_speed.ipynb) | The same multiplication with a Python loop, NumPy, JAX and PyTorch | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/python/numpy_vectorization_speed.ipynb) |
 
 ### Dynamics and simulation
 
 | Notebook | What it shows | |
 | --- | --- | --- |
 | [ode_simulation](dynamics/ode_simulation.ipynb) | Simulating a nonlinear system, in open loop and in closed loop | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/dynamics/ode_simulation.ipynb) |
+| [phase_plane_analysis](dynamics/phase_plane_analysis.ipynb) | Reading the behavior of a system, in open loop and in closed loop, on its phase plane | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/dynamics/phase_plane_analysis.ipynb) |
 
 ### Classical control
 
@@ -56,6 +61,26 @@ The tools every other notebook uses.
 | [cartpole_lqr](state_space_control/cartpole_lqr.ipynb) | LQR on an infinite horizon, on a finite horizon, and along a trajectory | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/state_space_control/cartpole_lqr.ipynb) |
 | [pole_placement_lqr_observers](state_space_control/pole_placement_lqr_observers.ipynb) | Pole placement, LQR, observers and LQG | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/state_space_control/pole_placement_lqr_observers.ipynb) |
 
+### Robot arms
+
+| Notebook | What it shows | |
+| --- | --- | --- |
+| [manipulator_equation](robotics/manipulator_equation.ipynb) | The matrices of a robot arm model, and the effect of each parameter | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/robotics/manipulator_equation.ipynb) |
+| [two_link_task_kinematic](robotics/two_link_task_kinematic.ipynb) | Driving the end effector of a two-link arm with joint velocities | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/robotics/two_link_task_kinematic.ipynb) |
+| [five_link_task_kinematic_nullspace](robotics/five_link_task_kinematic_nullspace.ipynb) | A redundant arm, and a second objective in the null space of its Jacobian | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/robotics/five_link_task_kinematic_nullspace.ipynb) |
+| [two_link_joint_to_task_impedance](robotics/two_link_joint_to_task_impedance.ipynb) | Virtual springs on the joints, then on the end effector | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/robotics/two_link_joint_to_task_impedance.ipynb) |
+| [two_link_joint_pid](robotics/two_link_joint_pid.ipynb) | Independent joint PIDs on a two-link arm | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/robotics/two_link_joint_pid.ipynb) |
+| [two_link_custom_controller](robotics/two_link_custom_controller.ipynb) | A template to write and test your own feedback law | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/robotics/two_link_custom_controller.ipynb) |
+| [two_link_computed_torque](nonlinear_control/two_link_computed_torque.ipynb) | Computed torque: cancelling the dynamics of the arm with its model | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/nonlinear_control/two_link_computed_torque.ipynb) |
+| [two_link_sliding_mode](nonlinear_control/two_link_sliding_mode.ipynb) | Sliding mode: a discontinuous torque that drives the arm onto a surface | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/nonlinear_control/two_link_sliding_mode.ipynb) |
+
+### Vehicles
+
+| Notebook | What it shows | |
+| --- | --- | --- |
+| [dynamic_bicycle_oversteer_vs_understeer](vehicles/dynamic_bicycle_oversteer_vs_understeer.ipynb) | The same maneuver with an oversteering and an understeering car | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/vehicles/dynamic_bicycle_oversteer_vs_understeer.ipynb) |
+| [plane_open_loop_flight](vehicles/plane_open_loop_flight.ipynb) | A planar plane: the lift curve of its wing and an open-loop flight | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/vehicles/plane_open_loop_flight.ipynb) |
+
 ### Optimization
 
 | Notebook | What it shows | |
@@ -68,6 +93,8 @@ The tools every other notebook uses.
 | Notebook | What it shows | |
 | --- | --- | --- |
 | [cartpole_single_shooting](trajectory_optimization/cartpole_single_shooting.ipynb) | Single shooting: a cart-pole swing-up through the gradient of a rollout | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/trajectory_optimization/cartpole_single_shooting.ipynb) |
+| [cartpole_collocation](trajectory_optimization/cartpole_collocation.ipynb) | Direct collocation: a cart-pole swing-up as a constrained optimization | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/trajectory_optimization/cartpole_collocation.ipynb) |
+| [pendulum_collocation_trajectory_lqr](trajectory_optimization/pendulum_collocation_trajectory_lqr.ipynb) | Pendulum swing-up: a planned trajectory, then LQR feedback along it | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/trajectory_optimization/pendulum_collocation_trajectory_lqr.ipynb) |
 | [racecar_lqr_to_mpc](mpc/racecar_lqr_to_mpc.ipynb) | A racecar, from LQR to MPC | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/mpc/racecar_lqr_to_mpc.ipynb) |
 
 ### Dynamic programming
