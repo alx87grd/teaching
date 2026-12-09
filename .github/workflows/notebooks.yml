@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        course: [gro860, gro501]
+        course: [gro860, gro501, gmc714, gro203, gro640]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
