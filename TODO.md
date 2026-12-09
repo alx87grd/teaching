@@ -21,5 +21,21 @@ features only; what a course does with them, and when, is here.
   prerequisites, time, starter and solution), classical control and robotics first, and a
   "For instructors" page (pin a version, open in Colab, adapt a lab, report a bug).
 
+## Following minilink's `core-simplification`
+
+What minilink's branch `core-simplification` changed that a file here calls. The branch of the
+same name here holds the fixes; the two merge into `dev` together.
+
+- [x] **MPPI's input-change weight is `alpha`** (was `control_cost`), and **the grid world's
+  loop engine is `method="loop"`** (was `backend="loop"`).
+- [x] **`plant_run(trajectory, loop)` is gone**: the plant's part of a loop's trajectory is
+  `trajectory.of("plant")` (`mpc/racecar_lqr_to_mpc.ipynb`).
+- [ ] **A time constant is the number a plant states when it is built**: a notebook that
+  changes a pendulum's mass or length afterwards and simulates without `dt` steps as for the
+  catalog pendulum (`reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo.ipynb` and
+  its `_sb3` twin). Nothing breaks; pass `dt=` or write
+  `plant.solver_info["smallest_time_constant"]` if the finer step matters.
+- `system.rollout_batch` is `system.compute_rollout_batch`: no file here calls it.
+
 `main` pins minilink `0.4.0`; the next pin moves with minilink's next release
 ([MAINTAINING.md](MAINTAINING.md), "Branches and pins").
