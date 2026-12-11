@@ -78,6 +78,7 @@ The tools every other notebook uses.
 
 | Notebook | What it shows | |
 | --- | --- | --- |
+| [kinematic_bicycle_lateral_custom_controller](vehicles/kinematic_bicycle_lateral_custom_controller.ipynb) | A template to write and test a lateral control law: phase planes, simulation, animation | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/vehicles/kinematic_bicycle_lateral_custom_controller.ipynb) |
 | [dynamic_bicycle_oversteer_vs_understeer](vehicles/dynamic_bicycle_oversteer_vs_understeer.ipynb) | The same maneuver with an oversteering and an understeering car | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/vehicles/dynamic_bicycle_oversteer_vs_understeer.ipynb) |
 | [plane_open_loop_flight](vehicles/plane_open_loop_flight.ipynb) | A planar plane: the lift curve of its wing and an open-loop flight | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/vehicles/plane_open_loop_flight.ipynb) |
 

@@ -33,7 +33,7 @@ name says what the file does.
   (`pendulum_value_iteration_vs_lqr`, `racecar_lqr_to_mpc`).
 - **`_sb3`** marks the Stable-Baselines3 version of a file of the same name.
 - **The folder carries the topic:** the name does not repeat it.
-- **A script and a notebook telling the same story share the name.**
+- **One file per story:** a notebook or a script, not both, unless a good reason calls for both.
 
 ## Copies of minilink demos
 
