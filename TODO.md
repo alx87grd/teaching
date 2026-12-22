@@ -21,5 +21,13 @@ features only; what a course does with them, and when, is here.
   prerequisites, time, starter and solution), classical control and robotics first, and a
   "For instructors" page (pin a version, open in Colab, adapt a lab, report a bug).
 
-The switch of this repository's `main` to minilink `0.4.0` is a step of minilink's v0.4
-release (its `docs/plans/TODO.md` §1.10).
+## Following minilink 0.5.0
+
+- [ ] **A time constant is the number a plant states when it is built**: a notebook that
+  changes a pendulum's mass or length afterwards and simulates without `dt` steps as for the
+  catalog pendulum (`reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo.ipynb` and
+  its `_sb3` twin). Nothing breaks; pass `dt=` or write
+  `plant.solver_info["smallest_time_constant"]` if the finer step matters.
+
+`main` pins minilink `0.5.0`; the next pin moves with minilink's next release
+([MAINTAINING.md](MAINTAINING.md), "Branches and pins").

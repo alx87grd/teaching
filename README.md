@@ -7,6 +7,8 @@ control. Its also the host of many UdeS robotic class material:
 - [GRO860](courses/gro860.md), reinforcement learning and optimal control (Université de Sherbrooke)
 - [GRO501](courses/gro501.md), classical control (Université de Sherbrooke)
 - [GMC714](courses/gmc714.md), robotics: modelling, control and planning (Université de Sherbrooke)
+- [GRO203 and GRO211](courses/gro203.md), robot kinematics and linear algebra (Université de Sherbrooke)
+- [GRO640](courses/gro640.md), robot arms (Université de Sherbrooke)
 
 ## Open a notebook
 
