@@ -4,6 +4,7 @@ How the files here are placed and named. The code inside each file follows minil
 [RULES §6](https://github.com/alx87grd/minilink/blob/dev/docs/dev/RULES.md#6-what-evidence-does-it-owe)
 (how a demo reads, the names in the code) and its rule 4.2 (imports), the same rules as
 minilink's own demos; where this page and RULES disagree, RULES is the text.
+How the prose is written is in [AGENTS.md](AGENTS.md#writing).
 
 ## Folders
 
@@ -43,5 +44,6 @@ never to follow minilink. A file that is not a copy never takes a minilink demo'
 
 ## Notebooks
 
-The first cell is a level-1 title, "Subject — what it does", then the Colab badge, in every
-notebook. A notebook on an active course's list is not renamed or moved while the course runs.
+The first cell is a level-1 title that names the subject and the method, without a subtitle, then
+the Colab badge, in every notebook. A notebook on an active course's list is not renamed or moved
+while the course runs.
