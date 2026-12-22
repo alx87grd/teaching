@@ -1,10 +1,14 @@
 # teaching
 
-Notebooks to learn control, optimal control and reinforcement learning by running them: a
-pendulum that swings up, a cart-pole that balances, a racecar that follows a track, a drone that
-learns to fly. Each one explains a method, then runs it on a small system with
-[minilink](https://github.com/alx87grd/minilink), a Python toolbox for dynamic systems and
-control.
+This repo is a collection of interactives notebooks and demo code to learn control, optimal control and reinforcement learning.
+Mostly built on top of [minilink](https://github.com/alx87grd/minilink), a Python toolbox for dynamic systems and
+control. Its also the host of many UdeS robotic class material:
+
+- [GRO860](courses/gro860.md), reinforcement learning and optimal control (Université de Sherbrooke)
+- [GRO501](courses/gro501.md), classical control (Université de Sherbrooke)
+- [GMC714](courses/gmc714.md), robotics: modelling, control and planning (Université de Sherbrooke)
+- [GRO203 and GRO211](courses/gro203.md), robot kinematics and linear algebra (Université de Sherbrooke)
+- [GRO640](courses/gro640.md), robot arms (Université de Sherbrooke)
 
 ## Open a notebook
 
@@ -13,21 +17,9 @@ nothing to install, a Google account is enough. Run the cells from the top; the 
 installs what the notebook needs. To keep your changes, save a copy in your Drive
 (*File → Save a copy in Drive*).
 
-## Following a course?
-
-Your course's page lists its notebooks in the order of the course notes:
-
-- [GRO860](courses/gro860.md), reinforcement learning and optimal control (Université de Sherbrooke)
-- [GRO501](courses/gro501.md), classical control (Université de Sherbrooke)
-- [GMC714](courses/gmc714.md), robotics: modelling, control and planning (Université de Sherbrooke)
-- [GRO203 and GRO211](courses/gro203.md), robot kinematics and linear algebra (Université de Sherbrooke)
-- [GRO640](courses/gro640.md), robot arms (Université de Sherbrooke)
-
 ## The notebooks, by topic
 
 ### Python basics
-
-The tools every other notebook uses.
 
 | Notebook | What it shows | |
 | --- | --- | --- |
@@ -71,8 +63,10 @@ The tools every other notebook uses.
 | [two_link_joint_to_task_impedance](robotics/two_link_joint_to_task_impedance.ipynb) | Virtual springs on the joints, then on the end effector | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/robotics/two_link_joint_to_task_impedance.ipynb) |
 | [two_link_joint_pid](robotics/two_link_joint_pid.ipynb) | Independent joint PIDs on a two-link arm | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/robotics/two_link_joint_pid.ipynb) |
 | [two_link_custom_controller](robotics/two_link_custom_controller.ipynb) | A template to write and test your own feedback law | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/robotics/two_link_custom_controller.ipynb) |
+| [drilling_robot_custom_controller](robotics/drilling_robot_custom_controller.ipynb) | A drilling robot and its contact forces, with a template to write your own law (in French) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/robotics/drilling_robot_custom_controller.ipynb) |
 | [two_link_computed_torque](nonlinear_control/two_link_computed_torque.ipynb) | Computed torque: cancelling the dynamics of the arm with its model | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/nonlinear_control/two_link_computed_torque.ipynb) |
 | [two_link_sliding_mode](nonlinear_control/two_link_sliding_mode.ipynb) | Sliding mode: a discontinuous torque that drives the arm onto a surface | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/nonlinear_control/two_link_sliding_mode.ipynb) |
+| [pendulum_adaptive_control](nonlinear_control/pendulum_adaptive_control.ipynb) | Adaptive control: a pendulum's parameters estimated while it is controlled | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/nonlinear_control/pendulum_adaptive_control.ipynb) |
 
 ### Vehicles
 
@@ -96,6 +90,8 @@ The tools every other notebook uses.
 | [cartpole_single_shooting](trajectory_optimization/cartpole_single_shooting.ipynb) | Single shooting: a cart-pole swing-up through the gradient of a rollout | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/trajectory_optimization/cartpole_single_shooting.ipynb) |
 | [cartpole_collocation](trajectory_optimization/cartpole_collocation.ipynb) | Direct collocation: a cart-pole swing-up as a constrained optimization | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/trajectory_optimization/cartpole_collocation.ipynb) |
 | [pendulum_collocation_trajectory_lqr](trajectory_optimization/pendulum_collocation_trajectory_lqr.ipynb) | Pendulum swing-up: a planned trajectory, then LQR feedback along it | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/trajectory_optimization/pendulum_collocation_trajectory_lqr.ipynb) |
+| [pendulum_optimal_control_overview](trajectory_optimization/pendulum_optimal_control_overview.ipynb) | Five controllers for one pendulum swing-up: PD, LQR, value iteration, and a trajectory planned then followed | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/trajectory_optimization/pendulum_optimal_control_overview.ipynb) |
+| [rotating_cartpole_rrt_to_collocation](trajectory_optimization/rotating_cartpole_rrt_to_collocation.ipynb) | A coarse plan from an RRT, then refined by direct collocation | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/trajectory_optimization/rotating_cartpole_rrt_to_collocation.ipynb) |
 | [racecar_lqr_to_mpc](mpc/racecar_lqr_to_mpc.ipynb) | A racecar, from LQR to MPC | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/mpc/racecar_lqr_to_mpc.ipynb) |
 
 ### Dynamic programming
@@ -119,21 +115,6 @@ The tools every other notebook uses.
 | [pendulum_value_iteration_vs_lqr_vs_ppo](reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo.ipynb) | Pendulum swing-up: value iteration, LQR and PPO compared | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo.ipynb) |
 | [pendulum_value_iteration_vs_lqr_vs_ppo_sb3](reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo_sb3.ipynb) | The same comparison, with Stable-Baselines3 | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo_sb3.ipynb) |
 
-## Python scripts
-
-Some topics hold Python scripts rather than notebooks: short demos to run on your computer, that
-open figures and animations.
-
-| Folder | Topic |
-| --- | --- |
-| [discrete_time/](discrete_time) | Step diagrams, sampled and multi-rate loops |
-| [nonlinear_control/](nonlinear_control) | Computed torque, sliding mode |
-| [robotics/](robotics) | Manipulator kinematics and impedance control |
-| [vehicles/](vehicles) | Vehicle models, guidance and path tracking |
-| [auto_tuning/](auto_tuning) | Gains and weights tuned by the gradient of a closed-loop cost |
-| [identification/](identification) | A model's parameters fitted to data |
-| [mpc/](mpc) | MPC and MPPI |
-| [motion_planning/](motion_planning) | RRT and RRT* |
 
 ## Run on your computer
 
@@ -149,11 +130,6 @@ python vehicles/racecar_pure_pursuit.py
 Open a notebook with Jupyter or VS Code. minilink's
 [README](https://github.com/alx87grd/minilink#readme) gives the full install, Graphviz
 included, which draws the block diagrams.
-
-## Found a mistake?
-
-Open an [issue](https://github.com/alx87grd/teaching/issues), or tell your instructor. A bug
-in the toolbox itself goes to [minilink](https://github.com/alx87grd/minilink/issues).
 
 ## For maintainers
 
