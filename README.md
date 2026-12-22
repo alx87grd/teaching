@@ -1,10 +1,12 @@
 # teaching
 
-Notebooks to learn control, optimal control and reinforcement learning by running them: a
-pendulum that swings up, a cart-pole that balances, a racecar that follows a track, a drone that
-learns to fly. Each one explains a method, then runs it on a small system with
-[minilink](https://github.com/alx87grd/minilink), a Python toolbox for dynamic systems and
-control.
+This repo is a collection of interactives notebooks and demo code to learn control, optimal control and reinforcement learning.
+Mostly built on top of [minilink](https://github.com/alx87grd/minilink), a Python toolbox for dynamic systems and
+control. Its also the host of many UdeS robotic class material:
+
+- [GRO860](courses/gro860.md), reinforcement learning and optimal control (Université de Sherbrooke)
+- [GRO501](courses/gro501.md), classical control (Université de Sherbrooke)
+- [GMC714](courses/gmc714.md), robotics: modelling, control and planning (Université de Sherbrooke)
 
 ## Open a notebook
 
@@ -13,19 +15,9 @@ nothing to install, a Google account is enough. Run the cells from the top; the 
 installs what the notebook needs. To keep your changes, save a copy in your Drive
 (*File → Save a copy in Drive*).
 
-## Following a course?
-
-Your course's page lists its notebooks in the order of the course notes:
-
-- [GRO860](courses/gro860.md), reinforcement learning and optimal control (Université de Sherbrooke)
-- [GRO501](courses/gro501.md), classical control (Université de Sherbrooke)
-- [GMC714](courses/gmc714.md), robotics: modelling, control and planning (Université de Sherbrooke)
-
 ## The notebooks, by topic
 
 ### Python basics
-
-The tools every other notebook uses.
 
 | Notebook | What it shows | |
 | --- | --- | --- |
@@ -121,21 +113,6 @@ The tools every other notebook uses.
 | [pendulum_value_iteration_vs_lqr_vs_ppo](reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo.ipynb) | Pendulum swing-up: value iteration, LQR and PPO compared | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo.ipynb) |
 | [pendulum_value_iteration_vs_lqr_vs_ppo_sb3](reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo_sb3.ipynb) | The same comparison, with Stable-Baselines3 | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alx87grd/teaching/blob/main/reinforcement_learning/pendulum_value_iteration_vs_lqr_vs_ppo_sb3.ipynb) |
 
-## Python scripts
-
-Some topics hold Python scripts rather than notebooks: short demos to run on your computer, that
-open figures and animations.
-
-| Folder | Topic |
-| --- | --- |
-| [discrete_time/](discrete_time) | Step diagrams, sampled and multi-rate loops |
-| [nonlinear_control/](nonlinear_control) | Computed torque, sliding mode |
-| [robotics/](robotics) | Manipulator kinematics and impedance control |
-| [vehicles/](vehicles) | Vehicle models, guidance and path tracking |
-| [auto_tuning/](auto_tuning) | Gains and weights tuned by the gradient of a closed-loop cost |
-| [identification/](identification) | A model's parameters fitted to data |
-| [mpc/](mpc) | MPC and MPPI |
-| [motion_planning/](motion_planning) | RRT and RRT* |
 
 ## Run on your computer
 
@@ -151,11 +128,6 @@ python vehicles/racecar_pure_pursuit.py
 Open a notebook with Jupyter or VS Code. minilink's
 [README](https://github.com/alx87grd/minilink#readme) gives the full install, Graphviz
 included, which draws the block diagrams.
-
-## Found a mistake?
-
-Open an [issue](https://github.com/alx87grd/teaching/issues), or tell your instructor. A bug
-in the toolbox itself goes to [minilink](https://github.com/alx87grd/minilink/issues).
 
 ## For maintainers
 
