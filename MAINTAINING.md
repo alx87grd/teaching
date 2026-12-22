@@ -10,7 +10,7 @@ The three roles are the same in minilink, here and in the maintainer's workbench
 
 | Branch | Role | Installs | Must work |
 | --- | --- | --- | --- |
-| `main` | stable; **the public links** (course notes, PDFs, web pages) | a minilink release from PyPI (`minilink[full]==0.4.0`) | always |
+| `main` | stable; **the public links** (course notes, PDFs, web pages) | a minilink release from PyPI (`minilink[full]==0.5.0`) | always |
 | `dev` | beta | minilink `dev` | yes, fixed as soon as minilink `dev` changes |
 | `dev-<name>` (`dev-consolidation`, a feature) | alpha | the minilink branch of the same name | may break |
 
@@ -19,7 +19,7 @@ twin; `dev` reaches `main` when minilink publishes a release, between terms. The
 one place:
 
 ```bash
-python tests/set_minilink.py 0.4.0      # main: a release
+python tests/set_minilink.py 0.5.0      # main: a release
 python tests/set_minilink.py dev        # dev, or a twin branch by its name, or a commit
 python tests/set_minilink.py --check    # CI: every notebook pins what requirements.txt pins
 ```
@@ -29,8 +29,8 @@ python tests/set_minilink.py --check    # CI: every notebook pins what requireme
 - a mistake in a notebook: branch from `main`, fix, CI runs the course, merge into `main`, then
   merge `main` into `dev`;
 - a bug in minilink: a workaround in the notebook at once when possible; the fix in minilink
-  as a patch release (`0.4.1`, fixes only, never an API change), then on a branch from `main`
-  `python tests/set_minilink.py 0.4.1`, CI runs every notebook, merge into `main`.
+  as a patch release (`0.5.1`, fixes only, never an API change), then on a branch from `main`
+  `python tests/set_minilink.py 0.5.1`, CI runs every notebook, merge into `main`.
 
 The next Colab session installs the fix; an open one needs a runtime restart.
 
