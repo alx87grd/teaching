@@ -44,5 +44,6 @@ never to follow minilink. A file that is not a copy never takes a minilink demo'
 
 ## Notebooks
 
-The first cell is a level-1 title, "Subject — what it does", then the Colab badge, in every
-notebook. A notebook on an active course's list is not renamed or moved while the course runs.
+The first cell is a level-1 title that names the subject and the method, without a subtitle, then
+the Colab badge, in every notebook. A notebook on an active course's list is not renamed or moved
+while the course runs.
