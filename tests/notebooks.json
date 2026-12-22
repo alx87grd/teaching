@@ -3,6 +3,9 @@
   "trajectory_optimization/cartpole_single_shooting.ipynb": {
     "timeout": 300
   },
+  "trajectory_optimization/pendulum_optimal_control_overview.ipynb": {
+    "timeout": 300
+  },
   "mpc/racecar_lqr_to_mpc.ipynb": {
     "long": true
   },
