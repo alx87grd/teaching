@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "To cite this teaching material, use the metadata of this file."
 type: software
-title: "teaching: interactive notebooks and demo scripts for robotics, control, optimal control and reinforcement learning"
+title: "Interactive notebooks and demo scripts for robotics, control, optimal control and learning"
 authors:
   - family-names: Girard
     given-names: Alexandre
@@ -10,7 +10,7 @@ authors:
 abstract: >-
   A collection of interactive teaching notebooks and demo scripts on dynamics, classical and
   state-space control, robot arms, vehicles, trajectory optimization, model predictive
-  control, dynamic programming and reinforcement learning. Most of them are built on
+  control, dynamic programming and learning. Most of them are built on
   minilink, a Python toolbox for dynamic systems and control.
 license: MIT
 repository-code: "https://github.com/alx87grd/teaching"
