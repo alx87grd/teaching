@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "To cite this teaching material, use the metadata of this file."
+type: software
+title: "teaching: interactive notebooks and demo code for control, optimal control, robotics and reinforcement learning"
+authors:
+  - family-names: Girard
+    given-names: Alexandre
+    affiliation: "Université de Sherbrooke"
+    orcid: "https://orcid.org/0000-0002-4652-0613"
+abstract: >-
+  Interactive notebooks and demo code on dynamics, classical and state-space control, robot
+  arms, vehicles, trajectory optimization, model predictive control, dynamic programming and
+  reinforcement learning, used in courses at the Université de Sherbrooke. Most of them are
+  built on minilink, a Python toolbox for dynamic systems and control.
+license: MIT
+repository-code: "https://github.com/alx87grd/teaching"
+keywords:
+  - teaching
+  - control systems
+  - robotics
+  - optimal control
+  - dynamic programming
+  - reinforcement learning
+  - model predictive control
+  - Jupyter notebooks
