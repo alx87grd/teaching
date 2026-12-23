@@ -1,5 +1,7 @@
 # teaching
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25578451-blue)](https://doi.org/10.5281/zenodo.25578451)
+
 This repo is a collection of interactives notebooks and demo code to learn control, optimal control and reinforcement learning.
 Mostly built on top of [minilink](https://github.com/alx87grd/minilink), a Python toolbox for dynamic systems and
 control. Its also the host of many UdeS robotic class material:
