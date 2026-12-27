@@ -16,6 +16,9 @@
     "long": true,
     "timeout": 600
   },
+  "motion_planning/holonomic_robot_rrt_vs_rrt_star.py": {
+    "timeout": 400
+  },
   "mpc/pendulum_mppi.py": {
     "timeout": 400
   },
