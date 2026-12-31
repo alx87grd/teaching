@@ -9,6 +9,7 @@ from minilink import (
     PlanningProblem,
     QuadraticCost,
     SingletonSet,
+    Trajectory,
     TrajectoryOptimizationPlanner,
 )
 
@@ -39,6 +40,15 @@ problem = PlanningProblem(
     U=cartpole.input_box,
 )
 
+# Initial guess: a straight line from x0 to the goal, plus a swing of the pole
+A = 1.0  # [rad]
+t = np.linspace(0.0, problem.horizon, 41)
+s = t / problem.horizon
+q = x0[:2, None] + np.outer(x_goal[:2] - x0[:2], s)
+q[1] -= A * np.sin(3.0 * np.pi * s)
+dq = np.gradient(q, t, axis=1)
+guess = Trajectory(t=t, x=np.vstack([q, dq]), u=np.zeros((1, t.size)))
+
 planner = TrajectoryOptimizationPlanner(
     problem,
     n_steps=40,
@@ -49,7 +59,7 @@ planner = TrajectoryOptimizationPlanner(
     # options={"maxiter": 500, "ftol": 1e-2},
 )
 
-planner.solve(verbose=PRINT_SOLVE_REPORT, live_plot=LIVE_PLOT)
+planner.solve(guess=guess, verbose=PRINT_SOLVE_REPORT, live_plot=LIVE_PLOT)
 planner.plot_trajectory()
 planner.animate()
 
