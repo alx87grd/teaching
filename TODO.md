@@ -20,6 +20,9 @@ features only; what a course does with them, and when, is here.
 - [ ] **Course-neutral labs**: the topic folders grow to 10–15 labs (objectives,
   prerequisites, time, starter and solution), classical control and robotics first, and a
   "For instructors" page (pin a version, open in Colab, adapt a lab, report a bug).
+- [ ] **GMC714 lesson ideas**: toward the end of the course, maybe a class on how optimization
+  addresses planning, control and estimation problems; and maybe a little more content on
+  estimation.
 
 ## Following minilink's `core-simplification`
 
